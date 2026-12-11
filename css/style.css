@@ -787,7 +787,7 @@
    text-decoration: none;
    display: block;
    padding: 30px;
-   border-radius: 40px;
+   border-radius: 30px;
    font-size: 18px;
    font-weight: 700;
    transition: border 0.2s;
@@ -1280,7 +1280,7 @@
  /*PAGINA-RICETTA FINE*/
 
 
- /*LINDISPENSABILE*/
+ /*L'INDISPENSABILE*/
 
 
  #lindispensabile .apertura .contenitore {
