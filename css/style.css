@@ -1353,7 +1353,7 @@
  }
 
      
- #lindispensabile .Ingredienti-lista .testo p {
+ #lindispensabile .lista p {
     margin: 4px 0 8px;
     font-size: 15px;
     line-height: 1.4;
@@ -1361,53 +1361,42 @@
  }
 
   
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi > .contenitore,
-  #lindispensabile .Dolci > .contenitore {
-     display: grid;
-     grid-template-columns: minmax(0, 450px) minmax(0, 1fr);
-     align-items: start;
+
+  #lindispensabile .tabella-e-img .contenitore {
+     display: flex;
+     align-items: center;
      gap: 32px;
      padding: 10px 0 40px;
   }
 
-  #lindispensabile .Pomodoro-olio > .contenitore,
-  #lindispensabile .Frigorifero > .contenitore {
-     display: grid;
-     grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
-     align-items: start;
-     gap: 32px;
-     padding: 10px 0 40px;
+   #lindispensabile .tabella-e-img .tabella {
+      flex: 1;             /* Fa occupare al testo tutto lo spazio rimanente */
+     min-width: 0;        /* Evita problemi di overflow con parole molto lunghe */
   }
-
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo,
-  #lindispensabile .Pomodoro-olio .testo,
-  #lindispensabile .Dolci .testo,
-  #lindispensabile .Frigorifero .testo {
+ 
+  #lindispensabile .tabella {
     min-width: 0;
     padding: 20px;
     background: var(--bianco);
     border-radius: 20px;
   }
 
-  #lindispensabile .testo > .contenitore {
+  #lindispensabile .tabella > .contenitore {
     max-width: none;
     margin: 0 0 23px;
+    
   }
 
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo h3,
-  #lindispensabile .Pomodoro-olio .testo h3,
-  #lindispensabile .Dolci .testo h3,
-  #lindispensabile .Frigorifero .testo h3 {
+  
+  #lindispensabile .tabella-e-img h3 {
     color: var(--titolo);
     font-family: "DM Serif Display", serif;
     font-size: 26px;
     line-height: 1.2;
   }
 
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo p,
-  #lindispensabile .Pomodoro-olio .testo p,
-  #lindispensabile .Dolci .testo p,
-  #lindispensabile .Frigorifero .testo p {
+
+  #lindispensabile .tabella p {
     margin: 4px 0 8px;
     color: var(--testo);
     font-size: 13px;
@@ -1415,17 +1404,13 @@
     margin-bottom: 13px;
   }
 
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo dl,
-  #lindispensabile .Pomodoro-olio .testo dl,
-  #lindispensabile .Dolci .testo dl,
-  #lindispensabile .Frigorifero .testo dl {
+
+  #lindispensabile .tabella dl {
     margin: 0;
   }
 
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo dl div,
-  #lindispensabile .Pomodoro-olio .testo dl div,
-  #lindispensabile .Dolci .testo dl div,
-  #lindispensabile .Frigorifero .testo dl div {
+
+  #lindispensabile .tabella dl div {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
@@ -1434,10 +1419,8 @@
     border-bottom: 1px solid var(--vegano-sfondo);
   }
 
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo dt,
-  #lindispensabile .Pomodoro-olio .testo dt,
-  #lindispensabile .Dolci .testo dt,
-  #lindispensabile .Frigorifero .testo dt {
+  
+  #lindispensabile .tabella dt {
     min-width: 0;
     color: var(--titolo);
     font-size: 14px;
@@ -1445,10 +1428,8 @@
     line-height: 1.4;
   }
 
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo dd,
-  #lindispensabile .Pomodoro-olio .testo dd,
-  #lindispensabile .Dolci .testo dd,
-  #lindispensabile .Frigorifero .testo dd {
+
+  #lindispensabile .tabella dd {
     margin: 0;
     color: var(--titolo);
     font-size: 14px;
@@ -1457,17 +1438,7 @@
     text-align: right;
   }
 
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .immagine img,
-  #lindispensabile .Pomodoro-olio .immagine img,
-  #lindispensabile .Dolci .immagine img,
-  #lindispensabile .Frigorifero .immagine img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1.1 / 1;
-    border-radius: 24px;
-    object-fit: cover;
-  }
+  
 
   
   #lindispensabile .Attenzione {
@@ -1493,33 +1464,130 @@
     margin-top: 12px;
   }
   
-  /*CHI SIAMO*/
+  /*CHI SIAMO INIZIO*/
+ 
   
+  
+  #chi-siamo .apertura {
+   width: calc(100% - 60px);
+   max-width: 1200px;
+   background: var(--bianco);
+   padding: 40px 20px 20px;
+   gap: 24px;
+   margin: 40px auto 40px;
+   border-radius: 50px;
+  }
   
   #chi-siamo .apertura .contenitore {
     display: flex;
-   align-items: stretch;
+   align-items: center;
    gap: 16px;
-   margin-top: 40px;
-   margin-bottom: 40px;
+   margin-top: 20px;
+   margin-bottom: 50px;
   }
-  
-  
   
   #chi-siamo .apertura .testo {
-    display: flex;
+   display: flex;
    flex-direction: column;
    justify-content: center;
-   padding: 26px 36px;
-   background: var(--bianco);
+   padding: 26px 10px;
    color: var(--testo);
-   border-radius: 24px;
+  }
+
+  #chi-siamo .apertura .testo h1 {
+    margin-bottom: 40px;
+    font-size: 42px;
+    font-style: normal;
+    font-weight: 400;
   }
   
   
+  #chi-siamo .apertura .testo .briciole {
+   margin-bottom: 40px;
+  }
+
+  #chi-siamo .apertura .testo p {
+   flex-wrap: nowrap;
+  }
+
+  #chi-siamo .apertura .immagine img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 3;
+    border-radius: 24px;
+    object-fit: cover;
+  }
   
   
+  #chi-siamo .apertura .testo > p:not(.briciole) {
+   margin-bottom: 26px;
+   font-size: 17px;
+   font-style: normal;
+   font-weight: 400;
+  }
+ 
   
+  #chi-siamo .chi-siamo .testo h2 {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.2;
+    text-align: center;
+  }
+ 
+  
+  #chi-siamo .griglia-card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 45px;
+    margin: 0 ;
+    max-width: 100%;
+    padding: 30px 0; 
+  }
+
+  
+  #chi-siamo .griglia-card .card-noi {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bianco);
+    border-radius: 24px;
+    padding: 25px 25px 20px;
+    height: 550px;
+  }
+ 
+  
+  #chi-siamo .griglia-card .card-noi img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      object-fit: cover;
+      aspect-ratio: 280 / 190; 
+  }
+
+  
+  
+  #chi-siamo .griglia-card .card-noi h3 {
+     font-family: "DM Serif Display", serif;
+      font-size: 25px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 120%;
+      color: var(--titolo);
+      margin-top: 12px;
+      min-height: 2em;
+  } 
+
+  #chi-siamo .griglia-card .card-noi .briciole {
+   color: var(--in-evidenza, #B54D2E);
+    font-family: "DM Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 145%;
+  }
+
+
   @media (max-width: 768px) {
 
      .contenitore {
