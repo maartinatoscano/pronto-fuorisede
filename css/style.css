@@ -4,7 +4,10 @@
 		box-sizing: border-box; 
    } 
 
-
+   
+   html {
+     scroll-behavior: smooth;
+   }
  h1, h2, h3, h4, h5, h6, p, ul, ol {
      margin: 0;
      padding: 0;
@@ -349,7 +352,7 @@
    color: var(--titolo);
    text-decoration: none;
    display: block;
-   padding: 8px 20px;
+   padding: 6px 20px;
    border-radius: 999px;
    font-size: 15px;
    font-weight: 500;
@@ -787,7 +790,7 @@
    text-decoration: none;
    display: block;
    padding: 30px;
-   border-radius: 40px;
+   border-radius: 30px;
    font-size: 18px;
    font-weight: 700;
    transition: border 0.2s;
@@ -1358,8 +1361,8 @@
  }
 
   
-  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .contenitore,
-  #lindispensabile .Dolci .contenitore {
+  #lindispensabile .Ingredienti-pasta-cereali-farine-legumi > .contenitore,
+  #lindispensabile .Dolci > .contenitore {
      display: grid;
      grid-template-columns: minmax(0, 450px) minmax(0, 1fr);
      align-items: start;
@@ -1367,8 +1370,8 @@
      padding: 10px 0 40px;
   }
 
-  #lindispensabile .Pomodoro-olio .contenitore,
-  #lindispensabile .Frigorifero .contenitore {
+  #lindispensabile .Pomodoro-olio > .contenitore,
+  #lindispensabile .Frigorifero > .contenitore {
      display: grid;
      grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
      align-items: start;
@@ -1384,6 +1387,11 @@
     padding: 20px;
     background: var(--bianco);
     border-radius: 20px;
+  }
+
+  #lindispensabile .testo > .contenitore {
+    max-width: none;
+    margin: 0 0 23px;
   }
 
   #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo h3,
@@ -1412,7 +1420,6 @@
   #lindispensabile .Dolci .testo dl,
   #lindispensabile .Frigorifero .testo dl {
     margin: 0;
-    margin-bottom: 23px;
   }
 
   #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .testo dl div,
@@ -1486,10 +1493,28 @@
     margin-top: 12px;
   }
   
+  /*CHI SIAMO*/
+  
+  
+  #chi-siamo .apertura .contenitore {
+    display: flex;
+   align-items: stretch;
+   gap: 16px;
+   margin-top: 40px;
+   margin-bottom: 40px;
+  }
   
   
   
-  
+  #chi-siamo .apertura .testo {
+    display: flex;
+   flex-direction: column;
+   justify-content: center;
+   padding: 26px 36px;
+   background: var(--bianco);
+   color: var(--testo);
+   border-radius: 24px;
+  }
   
   
   
@@ -1527,7 +1552,7 @@
   /* GRIGLIA: da 4 a 2 colonne */
   .griglia-ricette,
   .griglia-schede {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(1, 1fr);
     gap: 12px;
     padding: 16px 0;
   }
@@ -1536,13 +1561,13 @@
   .card,
   .scheda-ricetta {
     height: auto;
-    padding: 8px 8px 14px;
+    padding: 12px 12px 16px;
     border-radius: 18px;
   }
 
   .card-titolo,
   .titolo-scheda {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .card-info,
@@ -1552,10 +1577,8 @@
   }
     
   /* TAG */
-  .card-tags .tag,
-  .etichette-ricetta .etichetta,
-  #benessere .apertura .legenda .tag,
-  .tags .tag {
+  
+  #benessere .apertura .legenda .tag{
     height: 26px;
     padding: 2px 10px;
     font-size: 11px;
@@ -1580,6 +1603,7 @@
 
    .altre-ricette .testo h3 {
     font-size: 28px;
+    padding-left: 15px;
   }
 
  .altre-ricette .button-secondario {
@@ -1589,22 +1613,18 @@
   /* HEADER */
   header {
     width: auto;
-    margin: 16px 16px 24px;
+    margin: 10px 10px 24px;
     border-radius: 24px;
   }
 
-  header .contenitore {
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px 8px;
-  }
-
+  
   header .brand .site-name {
     font-size: 20px;
   }
 
   header nav ul {
-    justify-content: center;
+    width: 100%;
+    justify-content: space-between; 
     gap: 6px;
     margin: 0;
   }
@@ -1613,9 +1633,21 @@
     padding: 0px ;
   }
 
+
+   header .contenitore {
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 0px;
+  }
+
+  header nav {
+    width: 100%;               /* il menu occupa tutta la larghezza */
+  }
+
+
   header nav a {
-    padding: 6px;
-    font-size: 13px;
+    padding: 6px 6px;
+    font-size: 12px;
   }
 
   /* FOOTER */
@@ -1697,7 +1729,15 @@
     margin-top: 110px;         
   }
 
-
+  #home .ricette h2 {
+    padding: 0;
+    margin-bottom: 0px;         
+  }
+  
+  #home .griglia-ricette {
+    padding: 0;
+    margin-bottom: 0px;         
+  }
 
   #home .ricette .contenitore .testo {
     display: contents;         /* h2 e bottone diventano figli del contenitore */
@@ -1755,10 +1795,10 @@
     padding: 24px 0 0;
 }
     
-    #lindispensabile .Ingredienti-pasta-cereali-farine-legumi .contenitore,
-    #lindispensabile .Pomodoro-olio .contenitore,
-    #lindispensabile .Dolci .contenitore,
-    #lindispensabile .Frigorifero .contenitore {
+    #lindispensabile .Ingredienti-pasta-cereali-farine-legumi > .contenitore,
+    #lindispensabile .Pomodoro-olio > .contenitore,
+    #lindispensabile .Dolci > .contenitore,
+    #lindispensabile .Frigorifero > .contenitore {
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       padding: 10px 0 32px;
@@ -1928,7 +1968,7 @@
   
    
     /* BENESSERE INIZIO */
-    /* CONTENITORI: 16px per lato in tutta la pagina */
+
   #benessere main section .contenitore {
     width: auto;
     margin-left: 16px;
@@ -1937,14 +1977,13 @@
     padding-right: 0;
   }
 
-  /* APERTURA: testo, legenda e foto uno sotto l'altro */
+
   #benessere .apertura .contenitore {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
 
-  /* sezioni colorate, senza margini né bordi */
   #benessere #senza-glutine,
   #benessere #senza-lattosio,
   #benessere #vegana,
@@ -1957,8 +1996,18 @@
     border-radius: 0;
   }
 
+  #benessere .apertura .contenitore .testo{
+    padding: 30px 15px 30px;
+  }
+
+  #benessere .apertura .contenitore .testo li {
+    gap: 0px;
+  }
+
   #benessere .apertura h1 {
     font-size: 36px;
+    margin-top: 30px;
+    margin-bottom: 20px;
   }
 
   #benessere .apertura p {
@@ -1973,6 +2022,10 @@
     width: 100%;
   }
 
+  #benessere .apertura .legenda a {
+    width: 110px;
+  }
+
   #benessere .apertura img {
     width: 100%;
     height: auto;
@@ -1981,13 +2034,11 @@
     border-radius: 24px;
   }
 
-  /* TITOLI DELLE SEZIONI */
   #benessere main h2 {
     font-size: 32px;
     text-align: center;
   }
 
-  /* CARD: 2 colonne che restano dentro il bordo */
   #benessere .griglia-schede {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -2006,30 +2057,6 @@
     font-size: 10px;
   }
 
-  /* ALTRE RICETTE: box rosso */
-  #benessere .altre-ricette {
-    background: var(--in-evidenza);
-    border-radius: 28px;
-    width: auto;
-    margin: 24px 16px;
-    padding: 24px 12px;
-  }
 
-  #benessere main .altre-ricette .contenitore {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-  }
-
-  #benessere .altre-ricette h3:not(.card-titolo) {
-    font-size: 28px;
-    color: var(--sfondo);
-  }
-
-  #benessere .altre-ricette .button-secondario {
-    align-self: center;
-  }
-}
     /* BENESSERE FINE */
-
-  
+}
