@@ -992,6 +992,11 @@
    object-fit: cover;
  }
 
+
+  #benessere .griglia-ricette{
+   padding: 10px;
+ }
+
  #benessere .senza-glutine {
     background-color: #CEDDBB;
     border-radius: 40px;
@@ -1004,21 +1009,24 @@
     margin-top: 50px;
  }
 
- 
- #benessere .senza-glutine .testo h2 {
+    #benessere .vegetariano .testo h2,
+   #benessere .vegano .testo h2,
+   #benessere .senza-lattosio .testo h2,
+   #benessere .senza-glutine .testo h2 {
     color: var(--titolo, #203F2C);
     text-align: center;
     font-family: "DM Serif Display";
     font-size: 50px;
     font-style: normal;
     font-weight: 400;
-    line-height: 130%; 
     align-self: stretch;
-    margin-top: 35px;
+    margin-top: 10px;
 
  }
 
- 
+ #benessere .vegetariano .testo p,
+ #benessere .vegano .testo p,
+ #benessere .senza-lattosio .testo p,
  #benessere .senza-glutine .testo p {
     color: var(--testo, #687064);
     text-align: center;
@@ -1028,7 +1036,7 @@
     font-weight: 400;
     line-height: 130%;
     align-self: stretch;
-    margin-top: 35px;
+    margin-top: 15px;
  }
  
  
@@ -1043,31 +1051,6 @@
     margin-bottom: 50px;
    }
 
-   
-   #benessere .senza-lattosio .testo h2 {
-    color: var(--titolo, #203F2C);
-    text-align: center;
-    font-family: "DM Serif Display";
-    font-size: 50px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 130%; 
-    align-self: stretch;
-    margin-top: 35px;
-   }
-
-   
-   #benessere .senza-lattosio .testo p {
-    color: var(--testo, #687064);
-    text-align: center;
-    font-family: "DM Sans";
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 130%;
-    align-self: stretch;
-    margin-top: 35px;
-   }
 
    
    #benessere .vegano {
@@ -1081,31 +1064,7 @@
       margin-bottom: 50px;
    }
 
-   #benessere .vegano .testo h2 {
-     color: var(--titolo, #203F2C);
-      text-align: center;
-      font-family: "DM Serif Display";
-      font-size: 50px;
-      font-style: normal;
-      font-weight: 400;
-      line-height: 130%; 
-      align-self: stretch;
-      margin-top: 35px;
-   }
-
-   #benessere .vegano .testo p {
-     color: var(--testo, #687064);
-      text-align: center;
-      font-family: "DM Sans";
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 400;
-      line-height: 130%;
-      align-self: stretch;
-      margin-top: 35px;
-   }
-
-   
+  
  #benessere .vegetariano {
     border: 6px solid var(--bordo);
     border-radius: 40px;
@@ -1117,29 +1076,7 @@
     margin-bottom: 50px;
   }
 
-  #benessere .vegetariano .testo h2 {
-     color: var(--titolo, #203F2C);
-      text-align: center;
-      font-family: "DM Serif Display";
-      font-size: 50px;
-      font-style: normal;
-      font-weight: 400;
-      line-height: 130%; 
-      align-self: stretch;
-      margin-top: 35px;
-  }
-  
-  #benessere .vegetariano .testo p {
-     color: var(--testo, #687064);
-      text-align: center;
-      font-family: "DM Sans";
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 400;
-      line-height: 130%;
-      align-self: stretch;
-      margin-top: 35px;
-  }
+
  /*BENESSERE FINE*/
 
  /*PAGINA-RICETTA INIZIO*/
@@ -1987,5 +1924,110 @@
   }
     /* ARCHIVIO RICETTE FINE */
   
-
+   
+    /* BENESSERE INIZIO */
+    /* CONTENITORI: 16px per lato in tutta la pagina */
+  #benessere main section .contenitore {
+    width: auto;
+    margin-left: 16px;
+    margin-right: 16px;
+    padding-left: 0;
+    padding-right: 0;
   }
+
+  /* APERTURA: testo, legenda e foto uno sotto l'altro */
+  #benessere .apertura .contenitore {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* sezioni colorate, senza margini né bordi */
+  #benessere #senza-glutine,
+  #benessere #senza-lattosio,
+  #benessere #vegana,
+  #benessere #vegetariana {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  #benessere .apertura h1 {
+    font-size: 36px;
+  }
+
+  #benessere .apertura p {
+    font-size: 15px;
+  }
+
+  #benessere .apertura .legenda {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+  }
+
+  #benessere .apertura img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+
+  /* TITOLI DELLE SEZIONI */
+  #benessere main h2 {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  /* CARD: 2 colonne che restano dentro il bordo */
+  #benessere .griglia-schede {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    padding: 16px 0;
+  }
+
+  #benessere .scheda-ricetta {
+    height: auto;
+    padding: 8px 8px 12px;
+  }
+
+  #benessere .scheda-ricetta .etichetta {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  /* ALTRE RICETTE: box rosso */
+  #benessere .altre-ricette {
+    background: var(--in-evidenza);
+    border-radius: 28px;
+    width: auto;
+    margin: 24px 16px;
+    padding: 24px 12px;
+  }
+
+  #benessere main .altre-ricette .contenitore {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  #benessere .altre-ricette h3:not(.card-titolo) {
+    font-size: 28px;
+    color: var(--sfondo);
+  }
+
+  #benessere .altre-ricette .button-secondario {
+    align-self: center;
+  }
+}
+    /* BENESSERE FINE */
+
+  
