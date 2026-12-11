@@ -1566,6 +1566,14 @@
      margin-right: 16px;
   }
 
+  .altre-ricette,
+  #benessere .senza-glutine,
+  #benessere .senza-lattosio,
+  #benessere .vegano,
+  #benessere .vegetariano {
+    width: calc(100% - 32px);
+  }
+
   #home .apertura,
   #home .ricette,
   #home .Benessere,
@@ -1707,7 +1715,7 @@
   }
 
   #home .apertura {
-    padding: 0 16px;
+    padding: 0;
     margin-top: 0;
   }
 
@@ -1746,7 +1754,7 @@
 
 
   #home .ricette {
-    padding: 0 16px;
+    padding: 0;
     margin-top: 110px;         
   }
 
@@ -1762,7 +1770,7 @@
   }
 
   #home .Benessere {
-    padding: 0 16px;
+    padding: 0;
   }
 
   #home .Benessere .contenitore {
@@ -1793,7 +1801,7 @@
 
 
   #home .Indispensabile {
-    padding: 0 16px;
+    padding: 0;
   }
 
   #home .Indispensabile .contenitore {
@@ -1814,7 +1822,11 @@
     #lindispensabile .Frigorifero .contenitore {
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
-      padding: 10px 16px 32px;
+      padding: 10px 0 32px;
+    }
+
+    #lindispensabile .Attenzione {
+      width: calc(100% - 32px);
     }
     
     /* HOMEPAGE FINE */
@@ -1822,11 +1834,18 @@
 
     
     /* PAGINA RICETTA */
-  #ricetta .apertura {
-    background: none;
-    padding: 0;
-    border-radius: 0;
+   #ricetta .apertura {
+    width: auto;             
+    margin: 0 16px;           
+    padding: 20px 16px;
+    border-radius: 28px;
+    background: #d7e0c5;
   }
+  
+
+  #ricetta .apertura .contenitore {
+    margin: 0;                
+  }  
 
   #ricetta .apertura h1 {
     font-size: 36px;
