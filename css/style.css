@@ -1497,7 +1497,6 @@
   
   @media (max-width: 768px) {
 
-
      .contenitore {
      margin-left: 16px;
      margin-right: 16px;
@@ -1587,7 +1586,7 @@
     align-self: center;
   }
 
-  /* HEADER: logo sopra, menu sotto */
+  /* HEADER */
   header {
     width: auto;
     margin: 16px 16px 24px;
@@ -1605,10 +1604,13 @@
   }
 
   header nav ul {
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 2px;
+    gap: 15px;
     margin: 0;
+  }
+
+  header .main-nav {
+    padding: 0px ;
   }
 
   header nav a {
