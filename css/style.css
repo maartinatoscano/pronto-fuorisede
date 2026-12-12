@@ -62,7 +62,7 @@
 
  .button-secondario {
     background-color: var(--titolo);
-    color: var(--sfondo);
+    color: var(--bianco);
     padding: 15px 20px;
     border-radius: 999px;
     font-family: "DM Sans";
@@ -314,18 +314,19 @@
  }
  
  header {
-      width: 90%;          /* Lascia un po' di respiro ai lati su schermi piccoli */
+      width: 90%;          
       background-color: var(--bianco);
       margin: 0 auto;
       border-radius: 28px;
       gap: 24px;
       margin-top: 28px;
       margin-bottom: 30px;
+      padding: 4px;
   }
     
  header .brand {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 14px;
       margin-left: 0px;
     }
@@ -352,6 +353,7 @@
    color: var(--titolo);
    text-decoration: none;
    display: block;
+   white-space: nowrap;
    padding: 6px 20px;
    border-radius: 999px;
    font-size: 15px;
@@ -615,7 +617,7 @@
   
    #home .Benessere .contenitore .testo {
     width: 641px;
-    height: 348px;
+    min-height: 348px;
     border-radius: 32px;
     background: var(--in-evidenza);
     color: var(--bianco);
@@ -846,15 +848,14 @@
    width: 100%;
    margin: 0 auto 22px;
    padding: 24px 64px;
-   background: var(--sfondo);
+   background: var(--bianco);
    border-radius: 20px;
-   border: 2px solid var(--bordo) ;
  }
 
  #ricette .etichetta-filtro {
    margin-right: 4px;
    color: var(--titolo);
-   font-size: 12px;
+   font-size: 16px;
    font-weight: 700;
    white-space: nowrap;
  }
@@ -862,60 +863,35 @@
  #ricette .pulsante-filtro {
    padding: 9px 16px;
    border: 0;
-   border-radius: 999px;
+   border-radius: 20px;
    font-family: "DM Sans", sans-serif;
-   font-size: 12px;
-   font-weight: 700;
+   font-size: 14px;
+   font-weight: 500;
+   letter-spacing: 5%;
+   background-color: var(--in-evidenza);
+   color: var(--bianco) !important;
    line-height: 1.2;
    white-space: nowrap;
    cursor: pointer;
    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
  }
 
- #ricette .filtro-glutine {
-   background: var(--senza-glutine-sfondo);
-   color: var(--senza-glutine-testo);
-   border: 2px solid transparent;
+ #ricette .pulsante-filtro:hover,
+ #ricette .pulsante-filtro:active,
+ #ricette .pulsante-filtro:focus,
+ #ricette .pulsante-filtro:focus-visible {
+   color: var(--bianco) !important;
  }
 
- #ricette .filtro-lattosio {
-   background: var(--senza-lattosio-sfondo);
-   color: var(--in-evidenza);
-   border: 2px solid transparent;
- }
-
- #ricette .filtro-vegano {
-   background: var(--vegano-sfondo);
-   color: var(--titolo);
-   border: 2px solid transparent;
- }
-
- #ricette .filtro-vegetariano {
-   background: var(--vegetariano-sfondo);
-   color: var(--titolo);
-   border: 2px solid transparent;
- }
 
  #ricette .pulsante-filtro:hover {
-   filter: brightness(0.94);
+   filter: brightness(0.74);
  }
 
- #ricette .filtro-vegano[aria-pressed="true"] {
-   border: 2px solid var(--titolo);
+ #ricette .pulsante.filtro [aria-pressed="true"] {
+   border: 2px solid black;
  }
  
- #ricette .filtro-vegetariano[aria-pressed="true"] {
-   border: 2px solid var(--titolo);
- }
-
- #ricette .filtro-lattosio[aria-pressed="true"] {
-   border: 2px solid var(--in-evidenza);
- } 
- 
- #ricette .filtro-glutine[aria-pressed="true"] {
-   border: 2px solid var(--senza-glutine-testo);
- } 
-
  #ricette .pulsante-filtro:active {
    transform: scale(0.97);
  }
@@ -1285,7 +1261,6 @@
 
  /*LINDISPENSABILE*/
 
-
  #lindispensabile .apertura .contenitore {
    display: flex;
    align-items: stretch;
@@ -1322,9 +1297,8 @@
  #lindispensabile .apertura .testo .didascalia {
     color: var(--bianco);
     margin-top: 60px;
-
-
  }
+
   #lindispensabile .apertura .testo > p:not(.briciole) {
    margin-bottom: 26px;
    font-size: 17px;
@@ -1366,7 +1340,7 @@
      display: flex;
      align-items: center;
      gap: 32px;
-     padding: 10px 0 40px;
+     padding: 40px 0 40px;
   }
 
    #lindispensabile .tabella-e-img .tabella {
@@ -1438,30 +1412,9 @@
     text-align: right;
   }
 
-  
 
-  
-  #lindispensabile .Attenzione {
-   background: var(--vegano-sfondo);
-   border-radius: 18px;
-   margin: auto;
-   max-width: 1100px;
-   padding: 30px 50px;
-   
-  }
-  
-  #lindispensabile .Attenzione .testo h2 {
-    margin: 0;
-    font-size: 36px;
-    line-height: 1.2;
-  }
-   
-  
-  #lindispensabile .Attenzione .testo p {
-    margin: 4px 0 8px;
-    font-size: 15px;
-    line-height: 1.4;
-    margin-top: 12px;
+  #lindispensabile  .sfondo {
+  background: var(--vegano-sfondo);
   }
   
   /*CHI SIAMO INIZIO*/
@@ -1469,8 +1422,7 @@
   
   
   #chi-siamo .apertura {
-   width: calc(100% - 60px);
-   max-width: 1200px;
+   max-width: 1100px;
    background: var(--bianco);
    padding: 40px 20px 20px;
    gap: 24px;
@@ -1479,32 +1431,27 @@
   }
   
   #chi-siamo .apertura .contenitore {
-    display: flex;
+   display: flex;
    align-items: center;
-   gap: 16px;
-   margin-top: 20px;
-   margin-bottom: 50px;
+   gap: 60px;
+   padding: 10px 16px;
   }
   
   #chi-siamo .apertura .testo {
    display: flex;
    flex-direction: column;
    justify-content: center;
-   padding: 26px 10px;
    color: var(--testo);
   }
 
   #chi-siamo .apertura .testo h1 {
     margin-bottom: 40px;
-    font-size: 42px;
+    font-size: 60px;
     font-style: normal;
     font-weight: 400;
   }
   
-  
-  #chi-siamo .apertura .testo .briciole {
-   margin-bottom: 40px;
-  }
+
 
   #chi-siamo .apertura .testo p {
    flex-wrap: nowrap;
@@ -1514,7 +1461,7 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 3;
+    aspect-ratio: 4 / 4;
     border-radius: 24px;
     object-fit: cover;
   }
@@ -1585,6 +1532,62 @@
     font-style: normal;
     font-weight: 700;
     line-height: 145%;
+  }
+
+    #chi-siamo .Fonti {
+    margin-top: 60px;
+  }
+
+  #chi-siamo .Fonti .contenitore {
+    padding: 40px;
+    background-color: var(--bordo);
+    border-radius: 40px;
+  }
+
+  #chi-siamo .colonne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+    align-items: start;
+  }
+
+  /* la colonna di sinistra occupa 2 righe, quelle di destra una riga ciascuna */
+  #chi-siamo .colonna-sinistra {
+    grid-row: 1 / 3;
+  }
+
+  #chi-siamo .Fonti h2 {
+   margin-bottom: 30px;
+   font-size: 36px;
+  }
+    #chi-siamo .colonne h3 {
+   margin-bottom: 10px;
+  }
+
+  #chi-siamo .colonne ul {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+  }
+
+  #chi-siamo .colonne li {
+    background-color: var(--bianco);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  #chi-siamo .colonne li p {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--titolo);
+    margin-bottom: 4px;
+  }
+
+  #chi-siamo .colonne li a {
+    font-size: 12px;
+    color: var(--in-evidenza);
+    text-decoration: underline;
+    overflow-wrap: anywhere;       /* i link lunghi vanno a capo */
   }
 
 
@@ -1704,7 +1707,7 @@
 
    header .contenitore {
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     padding: 14px 0px;
   }
 
@@ -1863,18 +1866,7 @@
     padding: 24px 0 0;
 }
     
-    #lindispensabile .Ingredienti-pasta-cereali-farine-legumi > .contenitore,
-    #lindispensabile .Pomodoro-olio > .contenitore,
-    #lindispensabile .Dolci > .contenitore,
-    #lindispensabile .Frigorifero > .contenitore {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-      padding: 10px 0 32px;
-    }
 
-    #lindispensabile .Attenzione {
-      width: calc(100% - 32px);
-    }
     
     /* HOMEPAGE FINE */
 
@@ -1934,7 +1926,6 @@
     line-height: 1.2;
   }
 
-  /* PRESENTAZIONE */
   #ricetta .presentazione .contenitore {
     padding: 32px 0;
   }
@@ -2124,7 +2115,114 @@
     padding: 0 8px;
     font-size: 10px;
   }
-
-
     /* BENESSERE FINE */
-}
+
+
+     /* L'INDISPENSABILE INIZIO */
+
+        #lindispensabile .tabella-e-img .contenitore,
+        #lindispensabile .apertura .contenitore {
+      flex-direction: column;
+      }
+      
+       #lindispensabile .tabella-e-img .tabella {
+        order: 1;
+  }
+   
+      #lindispensabile .apertura h1 {
+       margin-bottom: 20px;
+       font-size: 32px;   
+    }
+
+     #lindispensabile .apertura .contenitore .testo {
+       padding: 20px; 
+    }
+
+     #lindispensabile .apertura .testo .didascalia {
+      margin-top: 30px;
+    }
+
+     /* L'INDISPENSABILE FINE */
+
+     /* CHI SIAMO*/
+    #chi-siamo .apertura {
+    margin: 16px 16px 54px;
+    padding: 20px 16px 16px;
+    border-radius: 28px;
+  }
+
+  #chi-siamo .apertura .contenitore {
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    margin: 0;      
+  }
+
+  #chi-siamo .apertura .testo {
+    padding: 8px;
+  }
+
+  #chi-siamo .apertura .testo h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  #chi-siamo .apertura .testo .briciole {
+    margin-bottom: 16px;
+  }
+
+  #chi-siamo .apertura .testo > p:not(.briciole) {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+
+  #chi-siamo .apertura .immagine img {
+    aspect-ratio: 4 / 3;
+  }
+
+
+  #chi-siamo .chi-siamo .testo h2 {
+    font-size: 25px;
+  }
+
+  #chi-siamo .griglia-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  #chi-siamo .griglia-card .card-noi {
+    height: auto;
+    padding: 16px 16px 20px;
+  }
+
+  #chi-siamo .griglia-card .card-noi h3 {
+    font-size: 22px;
+    min-height: 0;
+  }
+
+  /* FONTI: una colonna sola */
+  #chi-siamo .Fonti {
+    margin-top: 32px;
+  }
+
+  #chi-siamo .Fonti .contenitore {
+    padding: 24px 16px;
+    border-radius: 28px;
+  }
+
+  #chi-siamo .Fonti h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  #chi-siamo .colonne {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #chi-siamo .colonna-sinistra {
+    grid-row: auto;         
+  }
+
+  }
