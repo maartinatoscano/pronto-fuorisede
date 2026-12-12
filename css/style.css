@@ -510,7 +510,8 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    width: 58%;
+    width: 56%;
+    min-width: 0;
     min-height: 532px;
     padding: 48px;
     color: var(--bianco);
@@ -524,11 +525,12 @@
   }
 
   #home .apertura .testo h1 {
+    width: 100%;
     max-width: 520px;
     margin-bottom: 24px;
     color: var(--sfondo);
     font-family: "DM Serif Display", serif;
-    font-size: 68px;
+    font-size: clamp(44px, 6vw, 68px);
     font-style: normal;
     font-weight: 400;
     line-height: 1.05;
@@ -548,6 +550,7 @@
   }
 
    #home .apertura .testo p{
+    width: 100%;
    max-width: 450px;
    font-weight: 300;
    font-size: 18px;
@@ -558,15 +561,18 @@
   }
 
   #home .apertura .immagine {
-  position: absolute;
-  right: -40px; 
-  top: 50%;
-  transform: translateY(-50%); /* Centra verticalmente */
-  width: 100%; 
-  height: auto;
-  max-width: 580px;
-  pointer-events: none; /* Evita che l'immagine copra i clic sul testo */
-}
+   position: absolute;
+      width: 560px;      /* Larghezza fissa del piatto (regolala a piacere) */
+      top: -25px;        /* Lo fa uscire leggermente in alto */
+      right: -35px;      /* Lo fa uscire leggermente a destra */
+      z-index: 10; 
+  }
+
+  #home .apertura .immagine img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 
   #home .ricette {
     padding: 0 30px;
