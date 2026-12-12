@@ -869,32 +869,34 @@
    font-weight: 500;
    letter-spacing: 5%;
    background-color: var(--in-evidenza);
-   color: var(--bianco) !important;
+   color: var(--bianco);
    line-height: 1.2;
    white-space: nowrap;
    cursor: pointer;
    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
  }
 
- #ricette .pulsante-filtro:hover,
- #ricette .pulsante-filtro:active,
- #ricette .pulsante-filtro:focus,
- #ricette .pulsante-filtro:focus-visible {
-   color: var(--bianco) !important;
- }
 
 
  #ricette .pulsante-filtro:hover {
-   filter: brightness(0.74);
+   filter: brightness(0.84);
  }
 
- #ricette .pulsante.filtro [aria-pressed="true"] {
-   border: 2px solid black;
+ #ricette .filtro-vegano[aria-pressed="true"] {
+   border: 3px solid #5C1108;
  }
  
- #ricette .pulsante-filtro:active {
-   transform: scale(0.97);
+ #ricette .filtro-vegetariano[aria-pressed="true"] {
+   border: 3px solid #5C1108;
  }
+
+ #ricette .filtro-lattosio[aria-pressed="true"] {
+   border: 3px solid #5C1108;
+ } 
+ 
+ #ricette .filtro-glutine[aria-pressed="true"] {
+   border: 3px solid #5C1108;
+ } 
 
  #ricette .pulsante-filtro:focus-visible {
    outline: 2px solid var(--titolo);
