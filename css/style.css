@@ -562,7 +562,7 @@
 
   #home .apertura .immagine {
    position: absolute;
-      width: 560px;      /* Larghezza fissa del piatto (regolala a piacere) */
+      width: 560px; 
       top: -25px;        /* Lo fa uscire leggermente in alto */
       right: -35px;      /* Lo fa uscire leggermente a destra */
       z-index: 10; 
